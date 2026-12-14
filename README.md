@@ -1,16 +1,47 @@
-# React + Vite
+#  Loan EMI Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean, responsive React component for calculating Equated Monthly Instalments (EMI), total interest payable, and total repayment amount for small loans.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Instant EMI Calculation:** Computes monthly EMI, total interest, and total payment based on loan amount, annual interest rate, and tenure in months.
+- **Input Validation:** Ensures loan amount and tenure are positive numbers, checks for valid interest rates (0%–100%), and displays clear inline error messages.
+- **Zero-Interest Support:** Handles `0%` interest rate inputs cleanly without division-by-zero errors.
+- **Reset Functionality:** Quickly clears all inputs, validation errors, and calculated results.
+- **Responsive UI:** Built with Tailwind CSS for a clean layout across desktop and mobile screens.
 
-## React Compiler
+## EMI Formula Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```js
+EMI = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1)
+```
 
-## Expanding the ESLint configuration
+Where:
+- **P** = Principal loan amount (INR)
+- **R** = Monthly interest rate (`Annual Rate / 12 / 100`)
+- **N** = Loan tenure in months
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+*(Note: When `R = 0`, `EMI = P / N`)*
+
+## Tech Stack
+
+- **React** (Functional Components & `useState` Hook)
+- **Tailwind CSS**
+- **Vite**
+
+## Getting Started
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/durpatbalayar2/React_EMI_Calculator
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
